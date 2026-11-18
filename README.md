@@ -18,8 +18,6 @@
   </a>
 </p>
 
-*(🇩🇪 [Deutsche Beschreibung & Direkt-Download weiter unten](#-deutsche-beschreibung))*
-
 ---
 
 ### 📥 Direct Download
@@ -114,53 +112,6 @@ Optional parameters:
 - `-Uninstall` — Remove the `HP_ENVY_5030_Ensure_HP_Driver` scheduled task.
 - `-NoPause` — Exit immediately without waiting for Enter.
 - `-PrinterName` / `-TargetDriver` — Override queue or driver name if localized.
-
----
-
-## 🇩🇪 Deutsche Beschreibung
-
-### 💡 Das Problem
-Unter Windows 10 und Windows 11 kapert Windows bei per USB angeschlossenen **HP ENVY 5030** Druckern (`USB\VID_03F0&PID_0853`) häufig die USB-Schnittstellen für seinen generischen **IPP-over-USB-Treiber** (`PI_00`, `PI_02`, `PI_03` + `Microsoft IPP Class Driver`).
-
-Die Folge:
-- **HP Scan / WIA** findet keinen Scanner mehr (`MI_00` hängt als Phantomgerät fest).
-- **HP Printer Assistant / HP Smart** zeigt den Drucker trotz USB-Kabel als getrennt an oder startet immer wieder den Einrichtungsassistenten (`MI_02` REST-Kanal blockiert).
-- Tintenfüllstände und Wartungsfunktionen funktionieren nicht mehr.
-
----
-
-<div align="center">
-
-### 📥 Direkt-Download
-
-Einzelnes PowerShell-Skript — fordert bei Bedarf automatisch Administratorrechte (UAC) an.
-
-<p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1">
-    <img src="https://img.shields.io/badge/Herunterladen-Fix--HP--ENVY--5030.ps1-16a34a?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Fix-HP-ENVY-5030.ps1 herunterladen" height="34">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">
-    <img src="https://img.shields.io/badge/Herunterladen-Archiv_.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="ZIP-Archiv herunterladen" height="34">
-  </a>
-</p>
-
-<sub>Reines PowerShell 5.1+ • Keine Zusatzprogramme nötig • <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">Alle Releases</a></sub>
-
-</div>
-
----
-
-### ✨ Was das Skript repariert
-1. **USB-Flags setzen (`NewInterfaceUsage = 0`):** Verhindert, dass Windows das USB-Verbundgerät in den IPP-over-USB-Modus (`PI_xx`) schaltet.
-2. **USB-Druckport schützen (`UsbPrint Only = 1`):** Hält den Port `USB001` (bzw. den erkannten USB-Port) im nativen `USBPRINT`-Modus.
-3. **Konfliktknoten entfernen & HP-Treiber aktivieren:** Bereinigt blockierende `PI_xx`-/`ESCLUSB`-Geräte, bindet die offiziellen HP-INF-Treiber (`WIA`, `REST`, `WinUSB`, `PCL-3`) ein und stellt die Druckwarteschlange zurück auf **`HP ENVY 5000 series PCL-3`**.
-4. **Dauerhafter Logon-Schutz (`HP_ENVY_5030_Ensure_HP_Driver`):** Richtet eine geplante Aufgabe mit höchsten Rechten (`RunLevel Highest`) ein, die beim Anmelden `NewInterfaceUsage=0`, `UsbPrint Only=1` und den PCL-3-Treiber automatisch wiederherstellt, falls ein Windows-Update sie zurücksetzt.
-
-### Anwendung
-1. Voraussetzung: Das offizielle HP Basistreiber-Paket für den HP ENVY 5000 / 5030 muss einmalig installiert sein.
-2. Skript herunterladen, Rechtsklick → **Mit PowerShell ausführen** (oder in PowerShell `.\Fix-HP-ENVY-5030.ps1` starten) und UAC bestätigen.
-3. Zum Entfernen der Schutzaufgabe: `.\Fix-HP-ENVY-5030.ps1 -Uninstall`.
 
 ---
 
