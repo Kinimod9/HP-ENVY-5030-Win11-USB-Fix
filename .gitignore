@@ -1,0 +1,9 @@
+# Logs & local diagnostics
+*.log
+*.txt
+dist/
+
+# IDE folders
+.vs/
+.vscode/
+.idea/
