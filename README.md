@@ -11,7 +11,7 @@
   <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">
     <img src="https://img.shields.io/github/downloads/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/total?style=flat-square&logo=github&label=Downloads&color=16a34a" alt="Total Downloads">
   </a>
-  <img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391fe?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell 5.1+">
+  <img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391fe?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMi4yIDQuMkEyIDIgMCAwIDAgMjAuNiAzSDUuNGEyLjQgMi40IDAgMCAwLTIuMyAxLjhMMSAxOC42QTIgMiAwIDAgMCAyLjkgMjFoMTUuMmEyLjQgMi40IDAgMCAwIDIuMy0xLjhsMi4xLTEzLjhhMiAyIDAgMCAwLS4zLTEuMnptLTEwLjcgOS4xTDYgMTcuNWExIDEgMCAxIDEtMS4yLTEuNmw0LjQtMy40LTMtMi45YTEgMSAwIDEgMSAxLjQtMS40bDQgMy44YTEgMSAwIDAgMS0uMSAxLjN6bTUuNSAzLjdoLTQuNWExIDEgMCAxIDEgMC0ySDE3YTEgMSAwIDEgMSAwIDJ6Ii8%2BPC9zdmc%2B" alt="PowerShell 5.1+">
   <img src="https://img.shields.io/badge/Windows-10_%2F_11-0078d4?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Windows 10 / 11">
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-eab308?style=flat-square" alt="License: MIT">

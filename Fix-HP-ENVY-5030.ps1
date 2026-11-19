@@ -219,10 +219,11 @@ try {
     # 6. Register logon protection task (protects USB flags, port monitor, and printer driver)
     if (-not $SkipTask) {
         Write-Host "[6/6] Registering logon protection task '$TaskName'..." -ForegroundColor Yellow
-        $primaryFlagKey = $usbFlagsKeys[0]
+        $flagKeyLiterals = ($usbFlagsKeys | ForEach-Object { "'$($_.Replace("'", "''"))'" }) -join ','
+        $escapedPort = $usbPortName.Replace("'", "''")
         $escapedPrinter = $PrinterName.Replace("'", "''")
         $escapedDriver = $TargetDriver.Replace("'", "''")
-        $taskCmd = "`$u='HKLM:\SYSTEM\CurrentControlSet\Control\usbflags\$primaryFlagKey'; if (Test-Path `$u) { New-ItemProperty -Path `$u -Name 'NewInterfaceUsage' -Value 0 -PropertyType DWord -Force | Out-Null }; `$p='HKLM:\SYSTEM\CurrentControlSet\Control\Print\Monitors\USB Monitor\Ports\$usbPortName'; if (Test-Path `$p) { New-ItemProperty -Path `$p -Name 'UsbPrint Only' -Value 1 -PropertyType DWord -Force | Out-Null }; if ((Get-Printer -Name '$escapedPrinter' -ErrorAction SilentlyContinue).DriverName -eq 'Microsoft IPP Class Driver') { Set-Printer -Name '$escapedPrinter' -DriverName '$escapedDriver' }"
+        $taskCmd = "@($flagKeyLiterals) | ForEach-Object { `$u='HKLM:\SYSTEM\CurrentControlSet\Control\usbflags\' + `$_; if (-not (Test-Path `$u)) { New-Item -Path `$u -Force | Out-Null }; New-ItemProperty -Path `$u -Name 'NewInterfaceUsage' -Value 0 -PropertyType DWord -Force | Out-Null }; `$p='HKLM:\SYSTEM\CurrentControlSet\Control\Print\Monitors\USB Monitor\Ports\$escapedPort'; if (Test-Path `$p) { New-ItemProperty -Path `$p -Name 'UsbPrint Only' -Value 1 -PropertyType DWord -Force | Out-Null }; if ((Get-Printer -Name '$escapedPrinter' -ErrorAction SilentlyContinue).DriverName -eq 'Microsoft IPP Class Driver') { Set-Printer -Name '$escapedPrinter' -DriverName '$escapedDriver' }"
 
         $taskAction = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -Command `"$taskCmd`""
         $currentUser = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
