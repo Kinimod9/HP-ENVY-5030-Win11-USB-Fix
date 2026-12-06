@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 185" width="880" height="185" role="img" aria-label="HP ENVY 5030 USB Fix — Restores official HP PCL-3, WIA scanner and REST interfaces on Windows 10/11">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="topBarBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#0b0f14"/>
+    </linearGradient>
+    <radialGradient id="titleGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.13"/>
+      <stop offset="45%" stop-color="#3fb950" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="878" height="183" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="878" height="183" fill="url(#cardBg)"/>
+    <rect x="1" y="42" width="878" height="142" fill="url(#titleGlow)"/>
+
+    <!-- Window top bar -->
+    <rect x="1" y="1" width="878" height="41" fill="url(#topBarBg)"/>
+    <line x1="1" y1="42" x2="879" y2="42" stroke="#21262d" stroke-width="1"/>
+
+    <!-- Window controls -->
+    <circle cx="22" cy="22" r="4.5" fill="#30363d"/>
+    <circle cx="37" cy="22" r="4.5" fill="#30363d"/>
+    <circle cx="52" cy="22" r="4.5" fill="#30363d"/>
+
+    <!-- Active interface pill -->
+    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 310 8 Q 316 8 316 14 L 316 42 Z" fill="#161b22"/>
+    <path d="M 72 42 L 72 14 Q 72 8 78 8 L 310 8 Q 316 8 316 14 L 316 42" fill="none" stroke="#30363d" stroke-width="1"/>
+    <line x1="79" y1="8.5" x2="309" y2="8.5" stroke="#58a6ff" stroke-width="1.5" stroke-opacity="0.85"/>
+    <text x="86" y="29" fill="#f0f6fc" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">✓ MI_01 · HP PCL-3 Driver</text>
+
+    <!-- Secondary interface pills -->
+    <rect x="324" y="10" width="234" height="28" rx="7" fill="#161b22" fill-opacity="0.35"/>
+    <text x="338" y="28.5" fill="#8b949e" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">✓ MI_00 · WIA/TWAIN Scanner</text>
+
+    <rect x="566" y="10" width="292" height="28" rx="7" fill="#161b22" fill-opacity="0.22"/>
+    <text x="580" y="28.5" fill="#6e7681" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400">✓ MI_02 · REST / Ink · VID_03F0</text>
+
+    <!-- Hero title & subtitle -->
+    <text x="440" y="110" text-anchor="middle" fill="#f0f6fc" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-0.7">HP ENVY 5030 USB Fix</text>
+    <text x="440" y="142" text-anchor="middle" fill="#8b949e" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" letter-spacing="0.1">Stops Windows 10/11 IPP-over-USB driver hijacking · Restores PCL-3, WIA &amp; REST</text>
+  </g>
+
+  <rect x="1" y="1" width="878" height="183" rx="14" fill="none" stroke="#30363d" stroke-width="1"/>
+</svg>

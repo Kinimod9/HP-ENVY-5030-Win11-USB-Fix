@@ -1,46 +1,19 @@
 <div align="center">
 
-# 🖨️ HP ENVY 5030 Windows 11 USB Fix
-
-**Stops Windows 10/11 from hijacking your USB-connected HP ENVY 5030 / 5000 series printer with `Microsoft IPP Class Driver` (`PI_xx`), restoring the official HP PCL-3 driver, WIA scanner, and HP REST status/ink monitoring.**
+<img src="./assets/banner.svg" alt="HP ENVY 5030 USB Fix — Restores official HP PCL-3, WIA scanner and REST interfaces on Windows 10/11" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Kinimod9/HP-ENVY-5030-Win11-USB-Fix?style=flat-square&logo=github&label=Release&color=2563eb" alt="Latest Release">
-  </a>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">
-    <img src="https://img.shields.io/github/downloads/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/total?style=flat-square&logo=github&label=Downloads&color=16a34a" alt="Total Downloads">
-  </a>
-  <img src="https://img.shields.io/badge/PowerShell-5.1%2B-5391fe?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMi4yIDQuMkEyIDIgMCAwIDAgMjAuNiAzSDUuNGEyLjQgMi40IDAgMCAwLTIuMyAxLjhMMSAxOC42QTIgMiAwIDAgMCAyLjkgMjFoMTUuMmEyLjQgMi40IDAgMCAwIDIuMy0xLjhsMi4xLTEzLjhhMiAyIDAgMCAwLS4zLTEuMnptLTEwLjcgOS4xTDYgMTcuNWExIDEgMCAxIDEtMS4yLTEuNmw0LjQtMy40LTMtMi45YTEgMSAwIDEgMSAxLjQtMS40bDQgMy44YTEgMSAwIDAgMS0uMSAxLjN6bTUuNSAzLjdoLTQuNWExIDEgMCAxIDEgMC0ySDE3YTEgMSAwIDEgMSAwIDJ6Ii8%2BPC9zdmc%2B" alt="PowerShell 5.1+">
-  <img src="https://img.shields.io/badge/Windows-10_%2F_11-0078d4?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Windows 10 / 11">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-eab308?style=flat-square" alt="License: MIT">
-  </a>
+  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-ps.svg" alt="PowerShell 5.1+" width="128" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
-
----
-
-### 📥 Direct Download
-
-Single PowerShell script — prompts automatically for Administrator privileges (UAC) when needed.
 
 <p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1">
-    <img src="https://img.shields.io/badge/Download-Fix--HP--ENVY--5030.ps1-16a34a?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0zIDNoOC41djguNUgzVjN6bTkuNSAwSDIxdjguNWgtOC41VjN6TTMgMTIuNWg4LjVWMjFIM3YtOC41em05LjUgMEgyMVYyMWgtOC41di04LjV6Ii8%2BPC9zdmc%2B" alt="Download Fix-HP-ENVY-5030.ps1" height="34">
-  </a>
-  &nbsp;
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">
-    <img src="https://img.shields.io/badge/Download-Archive_.zip-0284c7?style=for-the-badge&labelColor=1f2937&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMCA2aC04bC0yLTJINGMtMS4xIDAtMiAuOS0yIDJ2MTJjMCAxLjEuOSAyIDIgMmgxNmMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMiA2aC0ydjJoMnYyaC0ydjJoLTJ2LTJoMnYtMmgtMnYtMmgydi0yaC0yVjhoMnYyaDJ2MnoiLz48L3N2Zz4%3D" alt="Download ZIP Archive" height="34">
-  </a>
+  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1"><img src="./assets/btn-download.svg" alt="Download v1.0.0 (.ps1)" width="214" height="38"></a><br>
+  <sub><a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">Archive (.zip)</a> · <a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">All Releases</a></sub>
 </p>
-
-<sub>Pure PowerShell 5.1+ • Zero third-party dependencies • <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">All Releases</a></sub>
 
 </div>
 
----
-
-## 💡 The Problem
+## The Problem
 
 On Windows 10 and Windows 11, connecting an **HP ENVY 5030** (`USB\VID_03F0&PID_0853`) via USB often triggers a driver/interface conflict where Windows overrides the official HP driver with the generic **IPP-over-USB** stack:
 
@@ -68,26 +41,20 @@ flowchart TD
 
 As a result, **HP Printer Assistant**, **HP Scan**, and **HP Smart** lose communication over USB, ink levels disappear, scanning fails (`CM_PROB_PHANTOM` on `MI_00`), and the setup wizard keeps popping up even though the cable is plugged in.
 
----
+## What This Fix Does
 
-## ✨ What This Fix Does
+| Step | Action | Details |
+| :---: | :--- | :--- |
+| **1** | **Disable IPP-over-USB switching** | Sets `NewInterfaceUsage = 0` under `HKLM:\SYSTEM\CurrentControlSet\Control\usbflags\03F00853*` (auto-detecting revision or defaulting to `03F008530314`). |
+| **2** | **Force classic `USBPRINT` mode** | Sets `UsbPrint Only = 1` under `HKLM:\...\Print\Monitors\USB Monitor\Ports\USB00x` so Windows does not revert to IPP-over-USB. |
+| **3** | **Clean conflicting PnP nodes** | Removes stale `VID_03F0&PID_0853&PI_*` and `SWD\ESCLUSB` nodes via `pnputil`. |
+| **4** | **Re-register HP DriverStore INFs** | Re-adds `HPWia_EN5000.INF`, `HPRestStub.INF`, `HPWinUSBStub.INF`, and `hpygid24_v4.inf` from `Program Files\HP\HP ENVY 5000 series\DriverStore`. |
+| **5** | **Reinitialize USB & services** | Restarts the USB composite device, `Spooler`, and `StiSvc` (WIA), and restores `HP ENVY 5000 series PCL-3` on the queue. |
+| **6** | **Install persistent logon guard** | Creates `HP_ENVY_5030_Ensure_HP_Driver` (`RunLevel Highest`) to verify registry keys and switch back automatically if Windows Update reverts to IPP. |
 
-1. **Disables IPP-over-USB descriptor switching (`NewInterfaceUsage = 0`):**  
-   Sets `NewInterfaceUsage = 0` under `HKLM:\SYSTEM\CurrentControlSet\Control\usbflags\03F00853*` (auto-detecting the connected revision or defaulting to `03F008530314`).
-2. **Forces classic `USBPRINT` port mode (`UsbPrint Only = 1`):**  
-   Configures `HKLM:\SYSTEM\CurrentControlSet\Control\Print\Monitors\USB Monitor\Ports\USB00x` so the Windows USB print monitor does not revert to IPP-over-USB.
-3. **Cleans up conflicting PnP nodes:**  
-   Removes stale `VID_03F0&PID_0853&PI_*` and `SWD\ESCLUSB` nodes via `pnputil`.
-4. **Re-registers official HP DriverStore INF drivers:**  
-   Adds `HPWia_EN5000.INF`, `HPRestStub.INF`, `HPWinUSBStub.INF`, and `hpygid24_v4.inf` if installed under `Program Files\HP\HP ENVY 5000 series\DriverStore`.
-5. **Reinitializes USB & Windows Print/Scan services:**  
-   Restarts the connected USB composite device, `Spooler`, and `StiSvc` (WIA), and sets the printer queue back to `HP ENVY 5000 series PCL-3`.
-6. **Persistent logon guard (`HP_ENVY_5030_Ensure_HP_Driver`):**  
-   Creates a `RunLevel Highest` logon scheduled task that verifies `NewInterfaceUsage = 0`, `UsbPrint Only = 1`, and switches the queue back immediately if a Windows Update reverts it to `Microsoft IPP Class Driver`.
+## Quick Start
 
----
-
-## 🚀 Quick Start
+Single pure PowerShell 5.1+ script — zero third-party dependencies, prompts automatically for Administrator privileges (UAC) when needed.
 
 ### Prerequisites
 Install the official HP Basic / Full Feature driver package once (so `HP ENVY 5000 series PCL-3` and `C:\Program Files\HP\HP ENVY 5000 series\DriverStore` exist on your system).
@@ -107,14 +74,13 @@ cd HP-ENVY-5030-Win11-USB-Fix
 .\Fix-HP-ENVY-5030.ps1
 ```
 
-Optional parameters:
-- `-SkipTask` — Apply the fix once without creating the logon scheduled task.
-- `-Uninstall` — Remove the `HP_ENVY_5030_Ensure_HP_Driver` scheduled task.
-- `-NoPause` — Exit immediately without waiting for Enter.
-- `-PrinterName` / `-TargetDriver` — Override queue or driver name if localized.
+| Parameter | Behavior |
+| :--- | :--- |
+| `-SkipTask` | Apply the fix once without creating the logon scheduled task. |
+| `-Uninstall` | Remove the `HP_ENVY_5030_Ensure_HP_Driver` scheduled task. |
+| `-NoPause` | Exit immediately without waiting for Enter. |
+| `-PrinterName` / `-TargetDriver` | Override queue or driver name if localized. |
 
----
-
-## 📄 License
+## License
 
 Licensed under the [MIT License](LICENSE).
