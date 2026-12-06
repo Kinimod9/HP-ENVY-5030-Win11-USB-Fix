@@ -3,12 +3,12 @@
 <img src="./assets/banner.svg" alt="HP ENVY 5030 USB Fix — Restores official HP PCL-3, WIA scanner and REST interfaces on Windows 10/11" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-ps.svg" alt="PowerShell 5.1+" width="128" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
+  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-ps.svg" alt="PowerShell 5.1+" width="134" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
 
 <p>
   <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1"><img src="./assets/btn-download.svg" alt="Download v1.0.0 (.ps1)" width="214" height="38"></a><br>
-  <sub><a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">Archive (.zip)</a> · <a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">All Releases</a></sub>
+  <sub><a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">Archive (.zip)</a> · <a href="Fix-HP-ENVY-5030.ps1">View Source (.ps1)</a> · <a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">All Releases</a></sub>
 </p>
 
 </div>
@@ -19,20 +19,20 @@ On Windows 10 and Windows 11, connecting an **HP ENVY 5030** (`USB\VID_03F0&PID_
 
 ```mermaid
 flowchart TD
-    USB["HP ENVY 5030 USB Composite Device\nUSB\\VID_03F0&PID_0853"]
+    USB["HP ENVY 5030 USB Composite Device<br/>USB\\VID_03F0&PID_0853"]
 
     subgraph Broken ["Broken State (Windows IPP-over-USB Hijack)"]
-        PI00["Interface 0: PI_00\nusbprint.inf + eSCL (Blocks HP WIA Scanner)"]
-        MI01_B["Interface 1: MI_01\nMicrosoft IPP Class Driver (prnms012.inf)"]
-        PI02["Interface 2: PI_02\nusbprint.inf (Blocks HP REST / Ink Levels)"]
-        PI03["Interface 3: PI_03\nusbprint.inf (Blocks HP WinUSB)"]
+        PI00["Interface 0: PI_00<br/>usbprint.inf + eSCL (Blocks HP WIA Scanner)"]
+        MI01_B["Interface 1: MI_01<br/>Microsoft IPP Class Driver (prnms012.inf)"]
+        PI02["Interface 2: PI_02<br/>usbprint.inf (Blocks HP REST / Ink Levels)"]
+        PI03["Interface 3: PI_03<br/>usbprint.inf (Blocks HP WinUSB)"]
     end
 
     subgraph Fixed ["Fixed State (Official HP Native Interfaces)"]
-        MI00["Interface 0: MI_00\nHP ENVY 5000 (USB) WIA/TWAIN Scanner (HPWia_EN5000.INF)"]
-        MI01_F["Interface 1: MI_01\nHP ENVY 5000 series PCL-3 (hpygid24_v4.inf)"]
-        MI02["Interface 2: MI_02\nHP ENVY 5000 series(REST) (HPRestStub.INF)"]
-        MI03["Interface 3: MI_03\nENVY 5000 series WinUSB (HPWinUSBStub.INF)"]
+        MI00["Interface 0: MI_00<br/>HP ENVY 5000 (USB) WIA/TWAIN Scanner (HPWia_EN5000.INF)"]
+        MI01_F["Interface 1: MI_01<br/>HP ENVY 5000 series PCL-3 (hpygid24_v4.inf)"]
+        MI02["Interface 2: MI_02<br/>HP ENVY 5000 series(REST) (HPRestStub.INF)"]
+        MI03["Interface 3: MI_03<br/>ENVY 5000 series WinUSB (HPWinUSBStub.INF)"]
     end
 
     USB -->|Windows loads IPP descriptors| Broken
@@ -54,14 +54,14 @@ As a result, **HP Printer Assistant**, **HP Scan**, and **HP Smart** lose commun
 
 ## Quick Start
 
-Single pure PowerShell 5.1+ script — zero third-party dependencies, prompts automatically for Administrator privileges (UAC) when needed.
+100% readable plain-text PowerShell 5.1+ ([`Fix-HP-ENVY-5030.ps1`](Fix-HP-ENVY-5030.ps1)) — zero third-party dependencies, prompts for UAC Administrator rights when needed, and fully reversible via `-Uninstall`.
 
 ### Prerequisites
 Install the official HP Basic / Full Feature driver package once (so `HP ENVY 5000 series PCL-3` and `C:\Program Files\HP\HP ENVY 5000 series\DriverStore` exist on your system).
 
 ### Option A: Download & Run Script
 1. Download [`Fix-HP-ENVY-5030.ps1`](https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1).
-2. Right-click the file → **Run with PowerShell** (or run from PowerShell):
+2. Run it from PowerShell (using `-ExecutionPolicy Bypass` avoids Windows blocking browser-downloaded `.ps1` files):
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Fix-HP-ENVY-5030.ps1
    ```
