@@ -54,7 +54,7 @@ As a result, **HP Printer Assistant**, **HP Scan**, and **HP Smart** lose commun
 
 ## Quick Start
 
-100% readable plain-text PowerShell 5.1+ ([`Fix-HP-ENVY-5030.ps1`](Fix-HP-ENVY-5030.ps1)) — zero third-party dependencies, prompts for UAC Administrator rights when needed, and fully reversible via `-Uninstall`.
+100% readable plain-text PowerShell 5.1+ ([`Fix-HP-ENVY-5030.ps1`](Fix-HP-ENVY-5030.ps1)) — zero third-party dependencies, prompts for UAC Administrator rights when needed. `-Uninstall` removes the logon task; the other changes can be undone by hand (see [Undo](#undo)).
 
 ### Prerequisites
 Install the official HP Basic / Full Feature driver package once (so `HP ENVY 5000 series PCL-3` and `C:\Program Files\HP\HP ENVY 5000 series\DriverStore` exist on your system).
@@ -77,9 +77,32 @@ cd HP-ENVY-5030-Win11-USB-Fix
 | Parameter | Behavior |
 | :--- | :--- |
 | `-SkipTask` | Apply the fix once without creating the logon scheduled task. |
-| `-Uninstall` | Remove the `HP_ENVY_5030_Ensure_HP_Driver` scheduled task. |
+| `-Uninstall` | Remove the `HP_ENVY_5030_Ensure_HP_Driver` scheduled task only (registry values, driver and removed devices are left as they are, see [Undo](#undo)). |
 | `-NoPause` | Exit immediately without waiting for Enter. |
 | `-PrinterName` / `-TargetDriver` | Override queue or driver name if localized. |
+
+## Undo
+
+The script does not save the previous state, so it cannot restore it automatically. To go back to the Windows default, run these steps in an **Administrator PowerShell** and in this order (the logon task would otherwise re-apply the fix at the next sign-in):
+
+1. **Remove the logon task:**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\Fix-HP-ENVY-5030.ps1 -Uninstall
+   ```
+2. **Remove the USB flag** (step 1 of the fix) for every printer revision key:
+   ```powershell
+   Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\usbflags' |
+       Where-Object { $_.PSChildName -match '^03F00853' } |
+       ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name 'NewInterfaceUsage' -ErrorAction SilentlyContinue }
+   ```
+3. **Remove the port flag** (step 2). Replace `USB001` with the port of your printer queue (`Get-Printer | Select-Object Name, PortName`):
+   ```powershell
+   Remove-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Print\Monitors\USB Monitor\Ports\USB001' -Name 'UsbPrint Only'
+   ```
+4. **Unplug the printer, restart Windows, plug it back in.** Windows should then set up the IPP-over-USB / eSCL devices again that step 3 of the fix removed.
+5. **Printer driver:** if Windows does not switch the queue back by itself, remove the printer under *Settings → Bluetooth & devices → Printers & scanners* and add it again.
+
+The HP driver packages that step 4 of the fix registered stay in the Windows driver store. They come from the official HP installation; leave them in place unless you uninstall the HP software.
 
 ## License
 
