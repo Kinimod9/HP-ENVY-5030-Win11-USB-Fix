@@ -3,11 +3,11 @@
 <img src="./assets/banner.svg" alt="HP ENVY 5030 USB Fix — Restores official HP PCL-3, WIA scanner and REST interfaces on Windows 10/11" width="100%">
 
 <p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest"><img src="./assets/badge-release.svg" alt="Release v1.0.0" width="74" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-ps.svg" alt="PowerShell 5.1+" width="134" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
+  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest"><img src="https://img.shields.io/github/v/release/Kinimod9/HP-ENVY-5030-Win11-USB-Fix?style=flat-square&label=release&labelColor=161b22&color=1f6feb" alt="Latest release" height="26"></a>&nbsp;&nbsp;<img src="./assets/badge-ps.svg" alt="PowerShell 5.1+" width="134" height="26">&nbsp;&nbsp;<a href="LICENSE"><img src="./assets/badge-license.svg" alt="MIT License" width="107" height="26"></a>
 </p>
 
 <p>
-  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1"><img src="./assets/btn-download.svg" alt="Download v1.0.0 (.ps1)" width="214" height="38"></a><br>
+  <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/Fix-HP-ENVY-5030.ps1"><img src="./assets/btn-download.svg" alt="Download latest (.ps1)" width="214" height="38"></a><br>
   <sub><a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases/latest/download/HP-ENVY-5030-Win11-USB-Fix-Windows.zip">Archive (.zip)</a> · <a href="Fix-HP-ENVY-5030.ps1">View Source (.ps1)</a> · <a href="#quick-start">Quick Start</a> · <a href="https://github.com/Kinimod9/HP-ENVY-5030-Win11-USB-Fix/releases">All Releases</a></sub>
 </p>
 
