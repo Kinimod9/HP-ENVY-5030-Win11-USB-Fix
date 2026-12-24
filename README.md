@@ -104,6 +104,10 @@ The script does not save the previous state, so it cannot restore it automatical
 
 The HP driver packages that step 4 of the fix registered stay in the Windows driver store. They come from the official HP installation; leave them in place unless you uninstall the HP software.
 
+## About
+
+Built by [Kinimod9](https://github.com/Kinimod9) with the help of **Claude** (Anthropic) and **Gemini Code Assist** (Google).
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
